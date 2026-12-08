@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Narmada - River Word Cards</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f8fb;color:#1a1a1a;line-height:1.4}
+header{background:#0369a1;color:#fff;padding:16px 20px}header h1{margin:0;font-size:1.4rem}header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+main{max-width:620px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:8px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.note{font-size:.85rem;background:#fff8e1;border-left:4px solid #f0b400;padding:8px 12px;border-radius:4px}
+.flash{min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid #0369a1;border-radius:10px;padding:20px;cursor:pointer;background:#f8fbfd}
+.flash .big{font-size:1.6rem;font-weight:700;color:#0c4a6e}
+.flash .sub{font-size:1rem;margin-top:10px;color:#334155}
+.flash .hint{font-size:.8rem;color:#64748b;margin-top:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+button{background:#0369a1;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+button.alt{background:#6b7280}
+</style>
+</head>
+<body>
+<header>
+<h1>River Word Cards</h1>
+<p>Project Narmada - learn river and pollution words in English and Hindi</p>
+</header>
+<main>
+<div class="card note">Tap a card to turn it over. The meaning is a short plain-language guide, not an official definition.</div>
+
+<div class="card">
+<div id="card" class="flash" role="button" tabindex="0" onclick="flip()" onkeydown="if(event.key==='Enter')flip()"></div>
+<div class="nav">
+<button class="alt" onclick="move(-1)">Previous</button>
+<span id="count" aria-live="polite"></span>
+<button onclick="move(1)">Next</button>
+</div>
+</div>
+</main>
+<script>
+const CARDS = [
+  { en: 'River (nadi)', hi: 'नदी', def: 'A natural flow of water that carries rain and spring water towards a lake, a larger river or the sea.' },
+  { en: 'Pollution (pradushan)', hi: 'प्रदूषण', def: 'Anything that makes water, air or land unclean or harmful to people, animals or plants.' },
+  { en: 'Drain (nala)', hi: 'नाला', def: 'A channel that carries rainwater or waste water away from streets and homes.' },
+  { en: 'Ghat', hi: 'घाट', def: 'Steps leading down to the water at a river, used for bathing, washing and rituals.' },
+  { en: 'Sewage', hi: 'सीवेज', def: 'Waste water from toilets, kitchens and washing. It needs treatment before it goes into a river.' },
+  { en: 'Dissolved oxygen (DO)', hi: 'घुली हुई ऑक्सीजन', def: 'Oxygen dissolved in water. Fish and other water life need it to breathe.' },
+  { en: 'BOD (biochemical oxygen demand)', hi: 'जैव रासायनिक ऑक्सीजन मांग', def: 'The oxygen microbes need to break down waste in water. A high BOD usually means more pollution.' },
+  { en: 'Catchment (jalgrahan kshetra)', hi: 'जलग्रहण क्षेत्र', def: 'The land area from which rain drains into a river or lake.' }
+];
+let idx = 0, showBack = false;
+function draw() {
+  const c = CARDS[idx];
+  $('card').innerHTML = showBack
+    ? '<div class="sub">' + c.def + '</div><div class="hint">Tap to see the English name</div>'
+    : '<div class="big">' + c.hi + '</div><div class="sub">' + c.en + '</div><div class="hint">Tap to see the meaning</div>';
+  document.getElementById('count').textContent = (idx + 1) + ' of ' + CARDS.length;
+}
+function $(id) { return document.getElementById(id); }
+function flip() { showBack = !showBack; draw(); }
+function move(d) { idx = (idx + d + CARDS.length) % CARDS.length; showBack = false; draw(); }
+draw();
+</script>
+</body>
+</html>
